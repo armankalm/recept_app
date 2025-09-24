@@ -1,0 +1,85 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { useRecipes } from "./RecipesProvider";
+
+export default function Page() {
+    const { recipes, loading } = useRecipes();
+    const [search, setSearch] = useState("");
+    const [ingredientFilter, setIngredientFilter] = useState("");
+
+    const filtered = recipes.filter((r) => {
+        const titleMatch = r.title?.toLowerCase().includes(search.toLowerCase());
+        const ingredientMatch = ingredientFilter
+            ? r.ingredients.some((i) =>
+                i.name.toLowerCase().includes(ingredientFilter.toLowerCase())
+            )
+            : true;
+        return titleMatch && ingredientMatch;
+    });
+
+    const allIngredients = Array.from(
+        new Set(recipes.flatMap((r) => r.ingredients.map((i) => i.name.toLowerCase())))
+    );
+
+    return (
+        <main className="p-6 max-w-6xl mx-auto">
+            <h1 className="text-3xl font-bold mb-6 text-white-900">Рецепты</h1>
+
+            {loading ? (
+                <p className="text-center text-white-700">Загрузка...</p>
+            ) : (
+                <>
+                    {/* Панель фильтров */}
+                    <div className="flex flex-col md:flex-row gap-4 mb-6">
+                        <input
+                            type="text"
+                            placeholder="Поиск по названию..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="border p-2 rounded-lg flex-1 text-white-800"
+                        />
+                        <select
+                            value={ingredientFilter}
+                            onChange={(e) => setIngredientFilter(e.target.value)}
+                            className="border p-2 rounded-lg text-white-800"
+                        >
+                            <option value="">Все ингредиенты</option>
+                            {allIngredients.map((ing) => (
+                                <option key={ing} value={ing}>
+                                    {ing}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    {/* Карточки рецептов */}
+                    {filtered.length === 0 ? (
+                        <p className="text-white-500">Ничего не найдено</p>
+                    ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {filtered.map((r) => (
+                                <Link
+                                    key={r.id}
+                                    href={`/recipes/${r.id}`}
+                                    className="rounded-2xl shadow hover:shadow-lg transition overflow-hidden bg-gray-50"
+                                >
+                                    {r.image && (
+                                        <img
+                                            src={r.image}
+                                            alt={r.title}
+                                            className="w-full h-48 object-cover"
+                                        />
+                                    )}
+                                    <div className="p-4">
+                                        <h2 className="text-lg font-semibold text-gray-900">{r.title}</h2>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    )}
+                </>
+            )}
+        </main>
+    );
+}
