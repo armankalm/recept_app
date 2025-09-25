@@ -24,10 +24,10 @@ export default function Page() {
 
     return (
         <main className="p-6 max-w-6xl mx-auto">
-            <h1 className="text-3xl font-bold mb-6 text-white-900">Рецепты</h1>
+            <h1 className="text-3xl font-bold mb-6 text-white">Рецепты</h1>
 
             {loading ? (
-                <p className="text-center text-white-700">Загрузка...</p>
+                <p className="text-center text-white">Загрузка...</p>
             ) : (
                 <>
                     {/* Панель фильтров */}
@@ -37,12 +37,12 @@ export default function Page() {
                             placeholder="Поиск по названию..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="border p-2 rounded-lg flex-1 text-white-800"
+                            className="border p-2 rounded-lg flex-1 text-white"
                         />
                         <select
                             value={ingredientFilter}
                             onChange={(e) => setIngredientFilter(e.target.value)}
-                            className="border p-2 rounded-lg text-white-800"
+                            className="border p-2 rounded-lg text-white"
                         >
                             <option value="">Все ингредиенты</option>
                             {allIngredients.map((ing) => (
@@ -55,7 +55,7 @@ export default function Page() {
 
                     {/* Карточки рецептов */}
                     {filtered.length === 0 ? (
-                        <p className="text-white-500">Ничего не найдено</p>
+                        <p className="text-white">Ничего не найдено</p>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {filtered.map((r) => (
