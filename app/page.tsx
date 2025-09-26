@@ -24,10 +24,12 @@ export default function Page() {
 
     return (
         <main className="p-6 max-w-6xl mx-auto">
-            <h1 className="text-3xl font-bold mb-6 text-white">Рецепты</h1>
+            <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">
+                Рецепты
+            </h1>
 
             {loading ? (
-                <p className="text-center text-white">Загрузка...</p>
+                <p className="text-center text-gray-900 dark:text-white">Загрузка...</p>
             ) : (
                 <>
                     {/* Панель фильтров */}
@@ -37,12 +39,12 @@ export default function Page() {
                             placeholder="Поиск по названию..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="border p-2 rounded-lg flex-1 text-white"
+                            className="border p-2 rounded-lg flex-1 text-gray-900 dark:text-white bg-white dark:bg-gray-800"
                         />
                         <select
                             value={ingredientFilter}
                             onChange={(e) => setIngredientFilter(e.target.value)}
-                            className="border p-2 rounded-lg text-white"
+                            className="border p-2 rounded-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800"
                         >
                             <option value="">Все ингредиенты</option>
                             {allIngredients.map((ing) => (
@@ -55,14 +57,14 @@ export default function Page() {
 
                     {/* Карточки рецептов */}
                     {filtered.length === 0 ? (
-                        <p className="text-white">Ничего не найдено</p>
+                        <p className="text-gray-900 dark:text-white">Ничего не найдено</p>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {filtered.map((r) => (
                                 <Link
                                     key={r.id}
                                     href={`/recipes/${r.id}`}
-                                    className="rounded-2xl shadow hover:shadow-lg transition overflow-hidden bg-gray-50"
+                                    className="rounded-2xl shadow hover:shadow-lg transition overflow-hidden bg-white dark:bg-gray-900"
                                 >
                                     {r.image && (
                                         <img
@@ -72,7 +74,9 @@ export default function Page() {
                                         />
                                     )}
                                     <div className="p-4">
-                                        <h2 className="text-lg font-semibold text-gray-900">{r.title}</h2>
+                                        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                                            {r.title}
+                                        </h2>
                                     </div>
                                 </Link>
                             ))}

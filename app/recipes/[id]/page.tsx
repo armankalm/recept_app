@@ -38,22 +38,44 @@ export default function RecipeDetail({ params }: { params: Promise<{ id: string 
 
                     <p className="text-white mb-6">{recipe.description}</p>
 
-                    <h2 className="text-2xl font-semibold mb-2 text-white">Ингредиенты</h2>
-                    <ul className="list-disc list-inside mb-6 text-white">
-                        {recipe.ingredients.map((i, index) => (
-                            <li key={`${i.id}-${index}`}>
-                                {i.name} — {i.amount}
-                            </li>
-                        ))}
-                    </ul>
+                    <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                        Ингредиенты
+                    </h2>
+                    <div className="p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow-md mb-6">
+                        <ul className="list-disc list-inside space-y-2 text-gray-900 dark:text-gray-100">
+                            {recipe.ingredients.map((i, index) => (
+                                <li key={`${i.id}-${index}`} className="flex gap-2">
+                                    <span className="font-medium">{i.name}</span>
+                                    <span className="text-gray-600 dark:text-gray-300">— {i.amount}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
-                    <ol className="list-decimal list-inside text-white space-y-2">
+
+
+
+                    <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                        Шаги приготовления
+                    </h2>
+                    <div className="space-y-6">
                         {recipe.steps
                             .sort((a, b) => a.step_number - b.step_number)
                             .map((s, index) => (
-                                <li key={`${s.id}-${index}`}>{s.description}</li>
+                                <div
+                                    key={`${s.id}-${index}`}
+                                    className="p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow-md"
+                                >
+                                    <h3 className="text-lg font-bold text-blue-600 dark:text-blue-400 mb-2">
+                                        Шаг {index + 1}/{recipe.steps.length}
+                                    </h3>
+                                    <p className="text-gray-800 dark:text-gray-200">
+                                        {s.description}
+                                    </p>
+                                </div>
                             ))}
-                    </ol>
+                    </div>
+
                 </>
             )}
 
